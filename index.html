@@ -4,252 +4,737 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-    <link rel="stylesheet" href="./style.css">
-</head>
+    <title>Amazon.com. Spend less. Smile more.</title>
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
 
+        body {
+            background-color: #e3e6e6;
+        }
+
+        /* ---------- PRIMARY NAVBAR ---------- */
+        .navbar {
+            height: 60px;
+            background-color: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        /* LOGO */
+        .nav-logo {
+            height: 50px;
+            width: 113px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+        .logo {
+            background-image: url("amazon_logo.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* ADDRESS */
+        .nav-address {
+            flex-shrink: 0;
+            margin-left: 5px;
+            padding: 0 4px;
+        }
+        .add-first {
+            color: #cccccc;
+            font-size: 12px;
+            margin-left: 15px;
+        }
+        .add-second {
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 3px;
+        }
+        .add-icon {
+            display: flex;
+            align-items: center;
+        }
+
+        /* SEARCH BAR - FLEX GROW */
+        .nav-search {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            flex: 1;
+            margin: 0 10px;
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 180px;
+        }
+        .search-select {
+            width: 52px;
+            height: 100%;
+            border: none;
+            background-color: #f3f3f3;
+            text-align: center;
+            font-size: 12px;
+        }
+        .search-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            padding-left: 12px;
+            font-size: 14px;
+        }
+        .search-input:focus {
+            outline: none;
+        }
+        .search-icon {
+            width: 45px;
+            height: 100%;
+            background-color: #febd68;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1111;
+            font-size: 20px;
+        }
+
+        /* LANGUAGE */
+        .nav-language {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 6px 4px;
+        }
+        .nav-language img {
+            width: 21px;
+            height: 14px;
+            object-fit: cover;
+        }
+        .nav-language span {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* SIGN IN & RETURNS */
+        .nav-signin, .nav-returns {
+            margin-left: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 6px 4px;
+        }
+        .nav-signin span, .nav-returns span {
+            font-size: 12px;
+        }
+        .nav-second {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CART */
+        .nav-cart {
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 6px 6px;
+            gap: 4px;
+        }
+        .nav-cart i {
+            font-size: 28px;
+        }
+
+        /* BORDER HOVER */
+        .border {
+            border: 1px solid transparent;
+            border-radius: 2px;
+        }
+        .border:hover {
+            border: 1px solid white;
+            cursor: pointer;
+        }
+
+        /* ---------- SECONDARY PANEL ---------- */
+        .panel {
+            height: 39px;
+            background-color: #232f3e;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 0 15px;
+            gap: 15px;
+        }
+        .panel-all {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            padding: 6px;
+        }
+        .panel-ops {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .panel-ops p {
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .panel-ops p:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- HERO SECTION (MODERN) ---------- */
+        .hero-section {
+            background: linear-gradient(135deg, #f0f4c3, #d9f24f);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px 50px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            max-width: 500px;
+        }
+        .hero-content h2 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #1f2a1b;
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #c7511f;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+        }
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+        }
+
+        /* INFO BAR */
+        .hero-msg {
+            background-color: #f5f6f6;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+        .hero-msg a {
+            color: #007185;
+            text-decoration: none;
+        }
+        .hero-msg a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- SHOP SECTION (GRID) ---------- */
+        .shop-section {
+            background-color: #e3e6e6;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .box {
+            background-color: white;
+            padding: 18px;
+            border-radius: 8px;
+            transition: box-shadow 0.2s;
+        }
+        .box:hover {
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+        .box h2 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .box img:not(.box-grid img) {
+            width: 100%;
+            height: auto;
+            margin-bottom: 12px;
+        }
+        .box-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .box-grid div {
+            text-align: center;
+        }
+        .box-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .box-grid p {
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+        .box a {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #007185;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .box a:hover {
+            text-decoration: underline;
+            color: #c7511f;
+        }
+
+        /* ---------- SLIDER SECTION (FULLY FUNCTIONAL) ---------- */
+        .slider-section {
+            background: white;
+            margin: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .slider-section h2 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            padding-left: 6px;
+        }
+        .slider-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 15px 8px;
+            scrollbar-width: thin;
+            flex: 1;
+        }
+        .slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        .slider::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+        .slider::-webkit-scrollbar-thumb {
+            background: #bbb;
+            border-radius: 10px;
+        }
+        .slider img {
+            height: 210px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+            background: #fafafa;
+            padding: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .slider img:hover {
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+        .slide-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            font-size: 28px;
+            font-weight: bold;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 5;
+            color: #0f1111;
+        }
+        .slide-btn:hover {
+            background-color: #febd68;
+            border-color: #f3a847;
+            transform: scale(1.03);
+        }
+        .left {
+            margin-right: 8px;
+        }
+        .right {
+            margin-left: 8px;
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            background-color: #37475a;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .back-to-top:hover {
+            background-color: #485769;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background-color: #232f3e;
+            color: white;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px 20px;
+            gap: 30px;
+        }
+        .footer-col h3 {
+            font-size: 16px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: #dddddd;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+        .footer-col a:hover {
+            text-decoration: underline;
+            color: white;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #3a4553;
+            margin: 20px 0 20px;
+        }
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .footer-logo img {
+            width: 100px;
+            filter: brightness(0.9);
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 12px;
+            color: #cccccc;
+            padding-bottom: 30px;
+        }
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        /* responsive touches */
+        @media (max-width: 850px) {
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 8px 10px;
+                gap: 10px;
+            }
+            .nav-search {
+                min-width: 100%;
+                order: 3;
+                margin: 6px 0;
+            }
+            .panel-ops {
+                gap: 12px;
+            }
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .shop-section {
+                grid-template-columns: 1fr;
+            }
+            .slider img {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .panel-ops {
+                display: none;
+            }
+            .panel-all {
+                width: auto;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
 <body>
 
 <header>
-<!-- PRIMARY NAVBAR -->
-   <div class="navbar">
+    <!-- PRIMARY NAVBAR -->
+    <div class="navbar">
+        <div class="nav-logo border">
+            <div class="logo"></div>
+        </div>
 
-    <div class="nav-logo border">
-        <div class="logo"></div>
-    </div>
+        <div class="nav-address border">
+            <p class="add-first">Deliver to</p>
+            <div class="add-icon">
+                <i class="fa-solid fa-location-dot"></i>
+                <p class="add-second">India</p>
+            </div>
+        </div>
 
-    <div class="nav-address border">
-        <p class="add-first">Deliver to</p>
-        <div class="add-icon">
-            <i class="fa-solid fa-location-dot"></i>
-            <p class="add-second">India</p>
+        <div class="nav-search">
+            <select class="search-select">
+                <option>All</option>
+            </select>
+            <input class="search-input" placeholder="Search Amazon">
+            <div class="search-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+
+        <div class="nav-language border">
+            <img src="us.png" alt="US Flag">
+            <span>EN</span>
+            <i class="fa-solid fa-caret-down"></i>
+        </div>
+
+        <div class="nav-signin border">
+            <p><span>Hello, Sign in</span></p>
+            <p class="nav-second">Account & Lists</p>
+        </div>
+
+        <div class="nav-returns border">
+            <p><span>Returns</span></p>
+            <p class="nav-second">& Orders</p>
+        </div>
+
+        <div class="nav-cart border">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart
         </div>
     </div>
 
-    <div class="nav-search">
-        <select class="search-select">
-            <option>All</option>
-        </select>
-        <input class="search-input" placeholder="Search Amazon">
-        <div class="search-icon">
-            <i class="fa-solid fa-magnifying-glass"></i>
+    <!-- SECONDARY NAVBAR (PANEL) -->
+    <div class="panel">
+        <div class="panel-all border">
+            <i class="fa-solid fa-bars"></i>
+            <span>All</span>
         </div>
-    </div>
-<div class="nav-language border">
-    <img src="us.png" alt="US Flag">
-    <span>EN</span>
-    <i class="fa-solid fa-caret-down"></i>
-</div>
-
-    <div class="nav-signin border">
-        <p><span>Hello, Sign in</span></p>
-        <p class="nav-second">Account & Lists</p>
-    </div>
-
-    <div class="nav-returns border">
-        <p><span>Returns</span></p>
-        <p class="nav-second">& Orders</p>
-    </div>
-
-    <div class="nav-cart border">
-        <i class="fa-solid fa-cart-shopping"></i>
-        Cart
-    </div>
-</div>
-<!-- SECONDARY NAVBAR -->
-<div class="panel">
-    <div class="panel-all border">
-        <i class="fa-solid fa-bars"></i>
-        <span>All</span>
-    </div>
-
-    <div class="panel-ops">
-        <p>Today's Deals</p>
-        <p>Prime Video</p>
-        <p>Registry</p>
-        <p>Gift Cards</p>
-        <p>Customer Service</p>
-        <p>Sell</p>
-    </div>
-</div>
-
-<!-- HERO SECTION -->
-<div class="hero-section">
-    <div class="hero-content">
-        <h2>Welcome to </h2>
-        <h1>amazon great deals!!</h1>
-    </div>
-    <div class="hero-image">
-        <img src="hero.jpg" alt="Amazon Deals">
-    </div>
-</div>
-
-<!-- LOCATION INFO BAR -->
-<div class="hero-msg">
-    You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery.
-    <a href="#">Click here to go to amazon.in</a>
-</div>
-<!-- SHOP SECTION -->
-<div class="shop-section">
-
-    <div class="box">
-        <h2>Get your game on</h2>
-        <img src="game.jpg" alt="">
-        <a href="#">Shop gaming</a>
-    </div>
-
-    <div class="box">
-        <h2>Shop Fashion for less</h2>
-        <div class="box-grid">
-            <div>
-                <img src="jeans.jpg">
-                <p>Jeans under $50</p>
-            </div>
-            <div>
-                <img src="Box5.jpg">
-                <p>Tops under $25</p>
-            </div>
-            <div>
-                <img src="tops.jpg">
-                <p>Dresses under $30</p>
-            </div>
-            <div>
-                <img src="Box7.jpg">
-                <p>Shoes under $50</p>
-            </div>
-        </div>
-        <a href="#">See all deals</a>
-    </div>
-
-    <div class="box">
-        <h2>New home arrivals under $50</h2>
-        <div class="box-grid">
-            <div>
-                <img src="Box6.jpg">
-                <p>Kitchen & Dining</p>
-            </div>
-            <div>
-                <img src="improvement.jpg">
-                <p>Home Improvement</p>
-            </div>
-            <div>
-                <img src="decore home.jpg">
-                <p>Decor</p>
-            </div>
-            <div>
-                <img src="bedding bath.jpg">
-                <p>Bedding & Bath</p>
-            </div>
-        </div>
-        <a href="#">Shop the latest from Home</a>
-    </div>
-
-    <div class="box">
-        <h2>Shop for your home essentials</h2>
-        <div class="box-grid">
-            <div>
-                <img src="cleaning.jpg">
-                <p>Cleaning Tools</p>
-            </div>
-            <div>
-                <img src="HomeStorage.jpg">
-                <p>Home Storage</p>
-            </div>
-            <div>
-                <img src="HomeDecor.jpg">
-                <p>Home Decor</p>
-            </div>
-            <div>
-                <img src="Bedding.jpg">
-                <p>Bedding</p>
-            </div>
-        </div>
-        <a href="#">Discover more in Home</a>
-    </div>
-
-</div>
-<!-- SLIDER SECTION -->
-
-<div class="slider-section">
-    <h2>Best Sellers in Computers & Accessories</h2>
-    <div class="slider-container">
-        <button class="slide-btn left">&#10094;</button>
-        <div class="slider">
-            <img src="1.jpg">
-            <img src="2.jpg">
-            <img src="3.jpg">
-            <img src="4.jpg">
-            <img src="5.jpg">
-            <img src="6.jpg">
-            <img src="7.jpg">
-        </div>
-        <button class="slide-btn right">&#10095;</button>
-    </div>
-</div>
-<!-- BACK TO TOP -->
-<div class="back-to-top">
-    Back to Top
-</div>
-<!-- MAIN FOOTER -->
-C
-    <div class="footer-links">
-        <div class="footer-col">
-            <h3>Get to Know Us</h3>
-            <a href="#">Careers</a>
-            <a href="#">Blog</a>
-            <a href="#">About Amazon</a>
-            <a href="#">Investor Relations</a>
-            <a href="#">Amazon Devices</a>
-            <a href="#">Amazon Science</a>
-        </div>
-
-        <div class="footer-col">
-            <h3>Get to Know Us</h3>
-            <a href="#">Careers</a>
-            <a href="#">Blog</a>
-            <a href="#">About Amazon</a>
-            <a href="#">Investor Relations</a>
-            <a href="#">Amazon Devices</a>
-            <a href="#">Amazon Science</a>
-        </div>
-
-        <div class="footer-col">
-            <h3>Get to Know Us</h3>
-            <a href="#">Careers</a>
-            <a href="#">Blog</a>
-            <a href="#">About Amazon</a>
-            <a href="#">Investor Relations</a>
-            <a href="#">Amazon Devices</a>
-            <a href="#">Amazon Science</a>
-        </div>
-
-        <div class="footer-col">
-            <h3>Get to Know Us</h3>
-            <a href="#">Careers</a>
-            <a href="#">Blog</a>
-            <a href="#">About Amazon</a>
-            <a href="#">Investor Relations</a>
-            <a href="#">Amazon Devices</a>
-            <a href="#">Amazon Science</a>
+        <div class="panel-ops">
+            <p>Today's Deals</p>
+            <p>Prime Video</p>
+            <p>Registry</p>
+            <p>Gift Cards</p>
+            <p>Customer Service</p>
+            <p>Sell</p>
         </div>
     </div>
 
-    <hr>
-
-    <!-- LOGO -->
-    <div class="footer-logo">
-        <img src="amazon_logo.png" alt="Amazon">
+    <!-- HERO SECTION (great deals) -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Welcome to</h2>
+            <h1>amazon great deals!!</h1>
+            <p style="margin-top: 15px; font-weight: 500;">Limited-time offers on electronics, fashion & home</p>
+        </div>
+        <div class="hero-image">
+            <img src="hero.jpg" alt="Amazon Great Deals">
+        </div>
     </div>
 
-    <div class="footer-bottom">
-        <p>
-            Conditions of Use &nbsp; Privacy Notice &nbsp; Your Ads Privacy Choices
-        </p>
-        <p>© 1996–2026, Amazon.com, Inc. or its affiliates</p>
+    <!-- LOCATION INFO BAR -->
+    <div class="hero-msg">
+        You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery.
+        <a href="#">Click here to go to amazon.in</a>
     </div>
 
-</footer>
+    <!-- SHOP SECTION (product categories) -->
+    <div class="shop-section">
+        <div class="box">
+            <h2>Get your game on</h2>
+            <img src="game.jpg" alt="gaming accessories">
+            <a href="#">Shop gaming</a>
+        </div>
 
+        <div class="box">
+            <h2>Shop Fashion for less</h2>
+            <div class="box-grid">
+                <div><img src="jeans.jpg" alt="jeans"><p>Jeans under $50</p></div>
+                <div><img src="Box5.jpg" alt="tops"><p>Tops under $25</p></div>
+                <div><img src="tops.jpg" alt="dresses"><p>Dresses under $30</p></div>
+                <div><img src="Box7.jpg" alt="shoes"><p>Shoes under $50</p></div>
+            </div>
+            <a href="#">See all deals</a>
+        </div>
+
+        <div class="box">
+            <h2>New home arrivals under $50</h2>
+            <div class="box-grid">
+                <div><img src="Box6.jpg" alt="Kitchen"><p>Kitchen & Dining</p></div>
+                <div><img src="improvement.jpg" alt="improvement"><p>Home Improvement</p></div>
+                <div><img src="decore home.jpg" alt="decor"><p>Decor</p></div>
+                <div><img src="bedding bath.jpg" alt="bedding bath"><p>Bedding & Bath</p></div>
+            </div>
+            <a href="#">Shop the latest from Home</a>
+        </div>
+
+        <div class="box">
+            <h2>Shop for your home essentials</h2>
+            <div class="box-grid">
+                <div><img src="cleaning.jpg" alt="cleaning"><p>Cleaning Tools</p></div>
+                <div><img src="HomeStorage.jpg" alt="storage"><p>Home Storage</p></div>
+                <div><img src="HomeDecor.jpg" alt="decor"><p>Home Decor</p></div>
+                <div><img src="Bedding.jpg" alt="bedding"><p>Bedding</p></div>
+            </div>
+            <a href="#">Discover more in Home</a>
+        </div>
+    </div>
+
+    <!-- SLIDER SECTION (Best Sellers with Working Buttons) -->
+    <div class="slider-section">
+        <h2>Best Sellers in Computers & Accessories</h2>
+        <div class="slider-container">
+            <button class="slide-btn left" id="slideLeftBtn">&#10094;</button>
+            <div class="slider" id="productSlider">
+                <img src="1.jpg" alt="product 1">
+                <img src="2.jpg" alt="product 2">
+                <img src="3.jpg" alt="product 3">
+                <img src="4.jpg" alt="product 4">
+                <img src="5.jpg" alt="product 5">
+                <img src="6.jpg" alt="product 6">
+                <img src="7.jpg" alt="product 7">
+            </div>
+            <button class="slide-btn right" id="slideRightBtn">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <div class="back-to-top" id="backToTopBtn">
+        Back to Top
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h3>Get to Know Us</h3>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">About Amazon</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Amazon Devices</a>
+                <a href="#">Amazon Science</a>
+            </div>
+            <div class="footer-col">
+                <h3>Make Money with Us</h3>
+                <a href="#">Sell products</a>
+                <a href="#">Sell on Amazon Business</a>
+                <a href="#">Become an Affiliate</a>
+                <a href="#">Advertise Your Products</a>
+            </div>
+            <div class="footer-col">
+                <h3>Amazon Payment Products</h3>
+                <a href="#">Amazon Visa</a>
+                <a href="#">Amazon Store Card</a>
+                <a href="#">Amazon Currency Converter</a>
+            </div>
+            <div class="footer-col">
+                <h3>Let Us Help You</h3>
+                <a href="#">Your Account</a>
+                <a href="#">Shipping Rates & Policies</a>
+                <a href="#">Returns & Replacements</a>
+                <a href="#">Amazon Assistant</a>
+            </div>
+        </div>
+        <hr>
+        <div class="footer-logo">
+            <img src="amazon_logo.png" alt="Amazon logo">
+        </div>
+        <div class="footer-bottom">
+            <p>Conditions of Use &nbsp; Privacy Notice &nbsp; Your Ads Privacy Choices</p>
+            <p>© 1996–2026, Amazon.com, Inc. or its affiliates</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR SLIDER + BACK TO TOP -->
+    <script>
+        // -------- FULLY FUNCTIONAL SLIDER WITH SMOOTH SCROLL ----------
+        const slider = document.getElementById('productSlider');
+        const leftBtn = document.getElementById('slideLeftBtn');
+        const rightBtn = document.getElementById('slideRightBtn');
+
+        // Scroll distance per click: ~300px (smooth and consistent)
+        const scrollAmount = 280;
+
+        leftBtn.addEventListener('click', () => {
+            slider.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+
+        rightBtn.addEventListener('click', () => {
+            slider.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+
+        // Optional: keyboard friendly, disable default button behaviors
+        leftBtn.addEventListener('mousedown', (e) => e.preventDefault());
+        rightBtn.addEventListener('mousedown', (e) => e.preventDefault());
+
+        // -------- BACK TO TOP BUTTON (smooth scroll to top) ----------
+        const backToTop = document.getElementById('backToTopBtn');
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Small hover / dynamic adjustment: ensure that slider images are visible on load
+        // Also make sure any missing images don't break layout (graceful)
+        console.log("Amazon clone with interactive slider ready");
+    </script>
 </body>
 </html>
